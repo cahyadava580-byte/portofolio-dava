@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio | Dava Cahya Ardana</title>
+<meta name="description" content="English course portfolio of Dava Cahya Ardana (TI-1A).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#040b1f; --navy:#0a1a44; --navy-2:#11286b; --card:#0c1b47;
+  --line:rgba(155,184,255,.16); --accent:#5b8cff; --accent-2:#a9c2ff;
+  --text:#e9eeff; --muted:#9aa9d1;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+section{position:relative;padding:130px 6vw;overflow:hidden}
+.wrap{max-width:1200px;margin:0 auto;position:relative;z-index:2}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-2);margin-bottom:18px}
+.title{font-size:clamp(2.4rem,6vw,5rem);margin-bottom:28px}
+.lead{color:var(--muted);max-width:640px;font-size:1.05rem}
+
+/* masking text */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.wi{display:inline-block;will-change:transform}
+
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform-origin:0 50%;transform:scaleX(0);z-index:100}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:90;display:flex;gap:4px;align-items:center;padding:8px;border-radius:999px;background:rgba(10,26,68,.65);backdrop-filter:blur(14px);border:1px solid var(--line);max-width:94vw}
+nav a{padding:8px 14px;border-radius:999px;font-size:.82rem;color:var(--muted);transition:.25s;white-space:nowrap}
+nav a:hover,nav a.active{background:var(--accent);color:#fff}
+.menu-btn{display:none}
+@media(max-width:900px){
+  nav{top:12px;right:12px;left:auto;transform:none;flex-direction:column;align-items:stretch;border-radius:20px;padding:6px}
+  nav .links{display:none;flex-direction:column}
+  nav.open .links{display:flex}
+  .menu-btn{display:block;background:none;border:0;color:var(--text);padding:8px 14px;font:inherit;cursor:pointer}
+}
+nav .links{display:flex;gap:4px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:500 .95rem 'Inter',sans-serif;cursor:pointer;transition:background .25s,box-shadow .25s;will-change:transform;user-select:none}
+.btn:hover{box-shadow:0 10px 30px rgba(91,140,255,.4)}
+.btn.ghost{background:transparent;color:var(--accent-2)}
+.btn.ghost:hover{background:rgba(91,140,255,.12)}
+.nomotion .btn:active{transform:scale(.93)}
+
+/* hero */
+#home{min-height:100vh;display:flex;align-items:center;background:radial-gradient(ellipse at 20% 10%,var(--navy-2),var(--bg) 60%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:1}
+.b1{width:420px;height:420px;background:#1f4fd8;top:-80px;right:-80px}
+.b2{width:320px;height:320px;background:#0e2f8f;bottom:40px;left:-60px}
+.bgword{position:absolute;left:-2vw;bottom:-4vw;font:700 clamp(8rem,26vw,24rem)/1 'Space Grotesk',sans-serif;color:transparent;-webkit-text-stroke:1px rgba(155,184,255,.12);white-space:nowrap;z-index:1;user-select:none}
+.hero-title{font-size:clamp(3rem,10vw,9rem);margin:10px 0 24px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px}
+.chip{display:inline-block;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:var(--accent-2);background:rgba(10,26,68,.5)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+
+/* cards */
+.card{background:linear-gradient(160deg,var(--card),rgba(10,26,68,.55));border:1px solid var(--line);border-radius:var(--radius);padding:28px;will-change:transform}
+.reveal{opacity:0}
+.grid{display:grid;gap:22px}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:60px;align-items:center}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.photo{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:30px}
+.info .card{padding:18px}
+.info small{color:var(--muted);display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.info b{font-family:'Space Grotesk',sans-serif;font-size:1.05rem}
+
+/* media + skeleton shimmer */
+.media{position:relative;width:100%;height:100%;background:#0d1f52;overflow:hidden;border-radius:inherit}
+.media img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.media.loaded img{opacity:1}
+.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(169,194,255,.16) 50%,transparent 80%);transform:translateX(-100%);animation:shimmer 1.5s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.ph{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:16px;color:var(--muted);border:1.5px dashed var(--line);border-radius:inherit}
+.ph b{color:var(--accent-2);font-family:'Space Grotesk',sans-serif}
+.ph small{font-size:.72rem;word-break:break-all}
+.media.empty .ph{display:flex}
+
+/* carousel */
+.car-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.car-ctrl{display:flex;gap:10px;align-items:center}
+.car-ctrl .btn{padding:12px 20px}
+#count{font:500 .95rem 'Space Grotesk',sans-serif;color:var(--accent-2);min-width:64px;text-align:center}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6vw 22px;margin:0 -6vw;scrollbar-width:none;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.slide{flex:0 0 min(72vw,300px);scroll-snap-align:center}
+.slide .shot{aspect-ratio:610/1356;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
+.slide .shot .media img{object-fit:contain;background:#081538}
+.slide p{margin-top:12px;color:var(--muted);font-size:.9rem}
+.bar{height:3px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,300px));justify-content:start;gap:22px;margin-top:34px}
+.quiz .shot{aspect-ratio:610/1356;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
+.quiz .shot .media img{object-fit:contain;background:#081538}
+
+/* projects */
+.proj .icon{width:54px;height:54px;border-radius:16px;background:rgba(91,140,255,.15);display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px}
+.proj h3{font-size:1.5rem;margin-bottom:8px}
+.proj p{color:var(--muted);margin-bottom:22px;font-size:.95rem}
+.proj-btns{display:flex;gap:10px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:300;max-width:90vw;padding:14px 22px;border-radius:16px;background:#11286b;border:1px solid var(--accent);color:var(--text);font-size:.9rem;text-align:center;transition:.35s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* reflection */
+.refl .num{font:700 3rem 'Space Grotesk',sans-serif;color:var(--accent);opacity:.5}
+.refl h3{font-size:1.35rem;margin:6px 0 10px}
+.refl p{color:var(--muted);font-size:.95rem}
+
+/* contact */
+.contact a.card{display:block;transition:border-color .3s}
+.contact a.card:hover{border-color:var(--accent)}
+.contact small{color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
+.contact b{display:block;font:500 1.1rem 'Space Grotesk',sans-serif;margin-top:6px;word-break:break-all}
+
+/* closing */
+#closing{min-height:90vh;display:flex;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 100%,var(--navy-2),var(--bg) 65%)}
+#closing .title{font-size:clamp(3rem,12vw,10rem)}
+#closing .lead{margin:0 auto 34px}
+footer{margin-top:60px;color:var(--muted);font-size:.85rem}
+
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(2,6,20,.92);display:none;align-items:center;justify-content:center;z-index:200;padding:4vw;cursor:zoom-out}
+#lb.show{display:flex}
+#lb img{max-height:90vh;max-width:92vw;border-radius:14px}
+
+@media(prefers-reduced-motion:reduce){.skeleton::after{animation:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="nav">
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">Menu</button>
+  <div class="links">
+    <a href="#home">Home</a>
+    <a href="#about">About Me</a>
+    <a href="#posttest">Post-Test</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#projects">Projects</a>
+    <a href="#reflection">Reflection</a>
+    <a href="#contact">Contact</a>
+    <a href="#closing">Closing</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="blob b1" data-speed="0.6"></div>
+  <div class="blob b2" data-speed="-0.4"></div>
+  <div class="bgword" data-speed="0.3">Portofolio</div>
+  <div class="wrap">
+    <span class="eyebrow fade">English Course Portfolio</span>
+    <h1 class="hero-title split">Dava Cahya Ardana</h1>
+    <div class="hero-meta fade">
+      <span class="chip">NIM 2603006</span>
+      <span class="chip">TI-1A</span>
+      <span class="chip">English</span>
+    </div>
+    <div class="hero-btns fade">
+      <a class="btn" href="#posttest" data-goto>See My Work ↓</a>
+      <a class="btn ghost" href="#contact" data-goto>Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about">
+      <div class="photo reveal card" style="padding:0" id="profileSlot" data-parallax></div>
+      <div>
+        <span class="eyebrow">01 — About Me</span>
+        <h2 class="title split">Hello, I'm Dava</h2>
+        <p class="lead fade">a first-semester Informatics Engineering student. I am interested in technology, programming, and web development. I enjoy learning new things, improving my skills, and exploring how technology can be used to solve problems. Through this English portfolio, I present my learning progress, quiz results, and assignments during the course. I hope to improve my English skills and become more confident in communicating and expressing my ideas.</p>
+        <div class="info">
+          <div class="card reveal"><small>Name</small><b>Dava Cahya Ardana</b></div>
+          <div class="card reveal"><small>Student ID</small><b>2603006</b></div>
+          <div class="card reveal"><small>Class</small><b>TI-1A</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POST TEST -->
+<section id="posttest" style="background:linear-gradient(180deg,var(--bg),var(--navy) 50%,var(--bg))">
+  <div class="wrap">
+    <span class="eyebrow">02 — Post-Test Documentation</span>
+    <div class="car-head">
+      <h2 class="title split" style="margin:0">Post-Test<br>Screenshots</h2>
+      <div class="car-ctrl">
+        <button class="btn ghost" id="prev" aria-label="Previous">←</button>
+        <span id="count">1 / 11</span>
+        <button class="btn" id="next" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="track" id="track"></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <p class="lead fade" style="margin-top:18px">Scroll, drag, or use the arrows to browse all 11 screenshots. Click an image to enlarge it.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap">
+    <span class="eyebrow">03 — Quiz Result</span>
+    <h2 class="title split">My Quiz Result</h2>
+    <span class="chip fade">Score: — / —</span>
+    <div class="quiz" id="quizGrid"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:linear-gradient(180deg,var(--bg),var(--navy) 60%,var(--bg))">
+  <div class="wrap">
+    <span class="eyebrow">04 — Projects &amp; Assignments</span>
+    <h2 class="title split">Projects &amp; Assignments</h2>
+    <div class="grid c3" style="margin-top:34px">
+      <div class="card proj reveal">
+        <div class="icon">📊</div>
+        <h3>Presentation (PPT)</h3>
+        <p>Slides for my English class presentation.</p>
+        <div class="proj-btns">
+          <a class="btn" href="files/presentasi.pptx" data-file="view">View</a>
+          <a class="btn ghost" href="files/presentasi.pptx" data-file="download" download>Download</a>
+        </div>
+      </div>
+      <div class="card proj reveal">
+        <div class="icon">📄</div>
+        <h3>Paper (Makalah)</h3>
+        <p>The paper I wrote for the English course.</p>
+        <div class="proj-btns">
+          <a class="btn" href="files/makalah.docx" data-file="view">View</a>
+          <a class="btn ghost" href="files/makalah.docx" data-file="download" download>Download</a>
+        </div>
+      </div>
+      <div class="card proj reveal">
+        <div class="icon">📝</div>
+        <h3>Post-Test Questions</h3>
+        <p>The complete set of post-test questions.</p>
+        <div class="proj-btns">
+          <a class="btn" href="files/soal-post-test.docx" data-file="view">View</a>
+          <a class="btn ghost" href="files/soal-post-test.docx" data-file="download" download>Download</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section id="reflection">
+  <div class="wrap">
+    <span class="eyebrow">05 — Reflection</span>
+    <h2 class="title split">What I Learned</h2>
+    <div class="grid c3" style="margin-top:34px">
+      <div class="card refl reveal"><div class="num">01</div><h3>Knowledge</h3><p>During this English course, I learned new vocabulary, improved my grammar, and practiced speaking and writing in English. I also learned how to communicate better using English.</p></div>
+      <div class="card refl reveal"><div class="num">02</div><h3>Challenges</h3><p>My biggest challenge was understanding English vocabulary and speaking fluently. Sometimes, I felt confused when making sentences. I overcame these challenges by practicing, learning new words, and asking for help when I did not understand.</p></div>
+      <div class="card refl reveal"><div class="num">03</div><h3>Next Goals</h3><p>After this course, I want to improve my English speaking skills, learn more vocabulary, and become more confident when communicating in English. I will continue practicing by watching English videos, reading, and speaking English in my daily life.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:linear-gradient(180deg,var(--bg),var(--navy))">
+  <div class="wrap contact">
+    <span class="eyebrow">06 — Contact Person</span>
+    <h2 class="title split">Let's Connect</h2>
+    <div class="grid c3" style="margin-top:34px">
+      <a class="card reveal" href="mailto:cahyadava580@gmail.com"><small>Email</small><b>cahyadava580@gmail.com</b></a>
+      <a class="card reveal" href="https://instagram.com/davacahya_" target="_blank" rel="noopener"><small>Instagram</small><b>@davacahya_</b></a>
+      <a class="card reveal" href="https://github.com/usernamekamu" target="_blank" rel="noopener"><small>GitHub</small><b>github.com/usernamekamu</b></a>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="blob b1" data-speed="0.4" style="top:auto;bottom:-120px"></div>
+  <div class="wrap">
+    <span class="eyebrow">07 — Closing</span>
+    <h2 class="title split">Thank You</h2>
+    <p class="lead fade">Thank you for visiting my portfolio. I hope it shows my effort and progress in learning English.</p>
+    <a class="btn fade" href="#home" data-goto>Back to Top ↑</a>
+    <footer class="fade">© 2026 Dava Cahya Ardana · TI-1A · NIM 2603006</footer>
+  </div>
+</section>
+
+<div id="lb"><img alt=""></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script>
+/* ============ CONFIG: change file names here if needed ============ */
+const CFG = {
+  profile: 'images/foto-profil.jpeg',
+  posttest: Array.from({length:11}, (_, i) => `images/posttest-${String(i+1).padStart(2,'0')}.jpeg`),
+  quiz: ['images/quiz-01.jpeg', 'images/quiz-02.jpeg']
+};
+/* ==================================================================== */
+
+const M = window.Motion || {};
+const hasMotion = !!(M.animate && M.inView);
+if (!hasMotion) document.documentElement.classList.add('nomotion');
+
+/* ---------- media with skeleton shimmer ---------- */
+function makeMedia(src, label) {
+  const box = document.createElement('div');
+  box.className = 'media skeleton';
+  const ph = document.createElement('div');
+  ph.className = 'ph';
+  ph.innerHTML = `<b>${label}</b><small>${src}</small>`;
+  const img = document.createElement('img');
+  img.alt = label;
+  img.onload = () => { box.classList.remove('skeleton'); box.classList.add('loaded'); };
+  img.onerror = () => { box.classList.remove('skeleton'); box.classList.add('empty'); img.remove(); };
+  img.src = src;
+  box.append(img, ph);
+  return box;
+}
+
+document.getElementById('profileSlot').appendChild(makeMedia(CFG.profile, 'Profile photo'));
+
+const track = document.getElementById('track');
+CFG.posttest.forEach((src, i) => {
+  const n = String(i + 1).padStart(2, '0');
+  const s = document.createElement('div');
+  s.className = 'slide card reveal';
+  s.style.padding = '14px';
+  s.innerHTML = `<div class="shot"></div><p>Post-Test Screenshot ${n}</p>`;
+  s.querySelector('.shot').appendChild(makeMedia(src, `Post-Test ${n}`));
+  track.appendChild(s);
+});
+
+const qg = document.getElementById('quizGrid');
+CFG.quiz.forEach((src, i) => {
+  const c = document.createElement('div');
+  c.className = 'card reveal';
+  c.style.padding = '14px';
+  c.innerHTML = `<div class="shot"></div><p style="margin-top:12px;color:var(--muted);font-size:.9rem">Quiz Result ${i+1}</p>`;
+  c.querySelector('.shot').appendChild(makeMedia(src, `Quiz ${i+1}`));
+  qg.appendChild(c);
+});
+
+/* ---------- split titles (masking text) ---------- */
+document.querySelectorAll('.split').forEach(el => {
+  const nodes = [...el.childNodes];
+  el.innerHTML = '';
+  nodes.forEach(node => {
+    if (node.nodeType === 3) {
+      node.textContent.split(/\s+/).filter(Boolean).forEach(word => {
+        const w = document.createElement('span'); w.className = 'w';
+        const wi = document.createElement('span'); wi.className = 'wi'; wi.textContent = word;
+        w.appendChild(wi); el.appendChild(w); el.appendChild(document.createTextNode(' '));
+      });
+    } else el.appendChild(node.cloneNode(true));
+  });
+});
+
+/* ---------- Lenis + GSAP ---------- */
+gsap.registerPlugin(ScrollTrigger);
+const lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href');
+  const target = document.querySelector(id);
+  if (!target) return;
+  e.preventDefault();
+  lenis.scrollTo(target, { offset: id === '#home' ? 0 : -10, duration: 1.6 });
+  document.getElementById('nav').classList.remove('open');
+}));
+document.getElementById('menuBtn').onclick = () => document.getElementById('nav').classList.toggle('open');
+
+gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+/* masking title animation, word by word */
+document.querySelectorAll('.split').forEach(el => {
+  gsap.from(el.querySelectorAll('.wi'), {
+    yPercent: 115, duration: 1.1, ease: 'power4.out', stagger: 0.1,
+    scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+  });
+});
+
+/* fade-up for text blocks */
+gsap.utils.toArray('.fade').forEach(el => {
+  gsap.from(el, { y: 30, opacity: 0, duration: 0.9, ease: 'power3.out',
+    scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+});
+
+/* parallax scrolling */
+gsap.utils.toArray('[data-speed]').forEach(el => {
+  const speed = parseFloat(el.dataset.speed);
+  gsap.to(el, { y: speed * -260, ease: 'none',
+    scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } });
+});
+gsap.utils.toArray('[data-parallax] .media').forEach(el => {
+  gsap.fromTo(el, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none',
+    scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+});
+
+/* active nav link */
+document.querySelectorAll('section[id]').forEach(sec => {
+  ScrollTrigger.create({
+    trigger: sec, start: 'top 50%', end: 'bottom 50%',
+    onToggle: self => { if (self.isActive) {
+      document.querySelectorAll('nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + sec.id));
+    } }
+  });
+});
+
+/* ---------- Motion: card entrance + hover, button press ---------- */
+if (hasMotion) {
+  const { animate, inView, hover, press } = M;
+  const seen = new WeakSet();
+  inView('.reveal', a => {
+    const el = a && a.nodeType ? a : a.target;
+    if (seen.has(el)) return;
+    seen.add(el);
+    const idx = [...el.parentElement.children].indexOf(el);
+    animate(el, { opacity: [0, 1], y: [60, 0], scale: [0.96, 1] },
+      { duration: 0.8, delay: Math.min(idx, 4) * 0.08, ease: [0.22, 1, 0.36, 1] });
+  }, { amount: 0.15 });
+
+  if (hover) {
+    document.querySelectorAll('.card').forEach(card => {
+      hover(card, () => {
+        animate(card, { y: -8, scale: 1.02 }, { duration: 0.3, ease: 'easeOut' });
+        return () => animate(card, { y: 0, scale: 1 }, { duration: 0.35, ease: 'easeOut' });
+      });
+    });
+  }
+  if (press) {
+    document.querySelectorAll('.btn').forEach(btn => {
+      press(btn, () => {
+        animate(btn, { scale: 0.9 }, { duration: 0.12 });
+        return () => animate(btn, { scale: 1 }, { type: 'spring', stiffness: 500, damping: 12 });
+      });
+    });
+  }
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.style.opacity = 1);
+}
+
+/* ---------- Post-test carousel ---------- */
+const slides = [...track.children];
+const countEl = document.getElementById('count');
+const fill = document.getElementById('barFill');
+function updateCar() {
+  const max = track.scrollWidth - track.clientWidth;
+  fill.style.width = (max > 0 ? (track.scrollLeft / max) * 100 : 0) + '%';
+  const mid = track.scrollLeft + track.clientWidth / 2;
+  let cur = 0, best = Infinity;
+  slides.forEach((s, i) => {
+    const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+    if (d < best) { best = d; cur = i; }
+  });
+  countEl.textContent = `${cur + 1} / ${slides.length}`;
+}
+track.addEventListener('scroll', updateCar, { passive: true });
+const step = () => (slides[0].offsetWidth + 22);
+document.getElementById('next').onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
+document.getElementById('prev').onclick = () => track.scrollBy({ left: -step(), behavior: 'smooth' });
+
+/* mouse drag to scroll sideways */
+let down = false, sx = 0, sl = 0, moved = false;
+track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });
+window.addEventListener('pointermove', e => {
+  if (!down) return;
+  const dx = e.clientX - sx;
+  if (Math.abs(dx) > 5) { moved = true; track.classList.add('drag'); }
+  track.scrollLeft = sl - dx;
+});
+window.addEventListener('pointerup', () => { if (down) { down = false; track.classList.remove('drag'); } });
+updateCar();
+
+/* ---------- Lightbox ---------- */
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+document.addEventListener('click', e => {
+  const shot = e.target.closest('.shot');
+  if (!shot || moved) { moved = false; return; }
+  const img = shot.querySelector('img');
+  if (!img) return;
+  lbImg.src = img.src; lb.classList.add('show'); lenis.stop();
+});
+const closeLb = () => { lb.classList.remove('show'); lenis.start(); };
+lb.addEventListener('click', closeLb);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+/* ---------- Project files: View (Office viewer) + Download ---------- */
+const toast = document.getElementById('toast');
+let toastT;
+function showToast(msg) {
+  toast.textContent = msg; toast.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 5000);
+}
+document.querySelectorAll('a[data-file]').forEach(a => a.addEventListener('click', async e => {
+  e.preventDefault();
+  const url = new URL(a.getAttribute('href'), location.href).href;
+  if (location.protocol === 'file:') {
+    showToast('This page is opened from a local file (file://). Please open the published https:// link instead.');
+    return;
+  }
+  try {
+    const r = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+  } catch (err) {
+    showToast('File not found. Make sure the "files" folder and exact file names are uploaded to the site.');
+    return;
+  }
+  if (a.dataset.file === 'view') {
+    window.open('https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(url), '_blank', 'noopener');
+  } else {
+    const t = document.createElement('a');
+    t.href = url; t.download = url.split('/').pop(); document.body.appendChild(t); t.click(); t.remove();
+  }
+}));
+
+window.addEventListener('load', () => ScrollTrigger.refresh());
+</script>
+</body>
+</html>
